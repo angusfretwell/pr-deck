@@ -12,7 +12,7 @@ PR Deck only reads. It runs entirely in your browser, calls GitHub's GraphQL API
 
 ## Sign in
 
-Create a [classic personal access token](https://github.com/settings/tokens/new?scopes=repo,read:org&description=PR%20Deck) with the `repo` and `read:org` scopes, and paste it into the setup screen.
+Create a [classic personal access token](https://github.com/settings/tokens/new?scopes=repo,read:org&description=PR%20Deck%20Read%20Access) with the `repo` and `read:org` scopes, and paste it into the setup screen.
 
 ## Develop
 

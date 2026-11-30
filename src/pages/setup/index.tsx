@@ -20,7 +20,7 @@ import type { Session } from "@/types";
 import { SetupPreview } from "./setup-preview";
 
 const NEW_TOKEN_URL =
-  "https://github.com/settings/tokens/new?scopes=repo,read:org&description=PR%20Deck";
+  "https://github.com/settings/tokens/new?scopes=repo,read:org&description=PR%20Deck%20Read%20Access";
 
 const PROMISES = [
   { icon: EyeIcon, text: "Read-only, never writes to GitHub" },
