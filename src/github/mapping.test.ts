@@ -47,7 +47,7 @@ function rawPullRequest(overrides: Partial<RawPullRequest> = {}) {
     title: "Add things",
     url: "https://github.com/acme/web/pull/7",
     isDraft: false,
-    updatedAt: "2026-11-01T00:00:00Z",
+    timelineItems: { updatedAt: "2026-11-01T00:00:00Z" },
     headRefName: "feature",
     baseRefName: "main",
     isCrossRepository: false,

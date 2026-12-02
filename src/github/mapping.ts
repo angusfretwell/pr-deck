@@ -270,7 +270,7 @@ export function toPullRequestRow(node: RawPullRequestRow) {
     branch: node.headRefName,
     baseBranch: node.baseRefName,
     isCrossRepository: node.isCrossRepository,
-    updatedAt: node.updatedAt,
+    updatedAt: node.timelineItems.updatedAt,
     ...PENDING_STATUS,
     statusPending: true,
   } satisfies PullRequest;

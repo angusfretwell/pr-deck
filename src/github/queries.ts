@@ -1,10 +1,12 @@
+const gql = String.raw;
+
 export const PAGE_SIZE = 100;
 
 export function searchQuery(owner: string) {
   return `is:pr is:open archived:false user:${owner} sort:updated-desc`;
 }
 
-export const SESSION_QUERY = `
+export const SESSION_QUERY = gql`
   query Session {
     viewer {
       login
@@ -21,7 +23,7 @@ export const SESSION_QUERY = `
   }
 `;
 
-export const PULL_REQUESTS_QUERY = `
+export const PULL_REQUESTS_QUERY = gql`
   query PullRequests(
     $owner: String!
     $search: String!
@@ -45,7 +47,9 @@ export const PULL_REQUESTS_QUERY = `
           title
           url
           isDraft
-          updatedAt
+          timelineItems {
+            updatedAt
+          }
           headRefName
           baseRefName
           isCrossRepository
@@ -65,7 +69,7 @@ export const PULL_REQUESTS_QUERY = `
   }
 `;
 
-export const PULL_REQUEST_STATUS_QUERY = `
+export const PULL_REQUEST_STATUS_QUERY = gql`
   query PullRequestStatus($ids: [ID!]!) {
     nodes(ids: $ids) {
       __typename
@@ -121,7 +125,7 @@ export const PULL_REQUEST_STATUS_QUERY = `
   }
 `;
 
-export const MERGEABILITY_QUERY = `
+export const MERGEABILITY_QUERY = gql`
   query Mergeability($ids: [ID!]!) {
     nodes(ids: $ids) {
       __typename
@@ -133,7 +137,7 @@ export const MERGEABILITY_QUERY = `
   }
 `;
 
-export const VIEWER_TEAMS_QUERY = `
+export const VIEWER_TEAMS_QUERY = gql`
   query ViewerTeams($owner: String!, $viewer: String!) {
     repositoryOwner(login: $owner) {
       __typename
@@ -148,7 +152,7 @@ export const VIEWER_TEAMS_QUERY = `
   }
 `;
 
-export const PULL_REQUEST_DETAIL_QUERY = `
+export const PULL_REQUEST_DETAIL_QUERY = gql`
   query PullRequestDetail($id: ID!) {
     node(id: $id) {
       __typename

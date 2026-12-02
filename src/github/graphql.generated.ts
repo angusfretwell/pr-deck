@@ -122,10 +122,10 @@ export type PullRequestsQuery = {
           title: string;
           url: string;
           isDraft: boolean;
-          updatedAt: string;
           headRefName: string;
           baseRefName: string;
           isCrossRepository: boolean;
+          timelineItems: { updatedAt: string };
           repository: { name: string; owner: { login: string } | { login: string } };
           author:
             | { login: string; avatarUrl: string }

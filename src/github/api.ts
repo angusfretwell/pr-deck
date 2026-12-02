@@ -110,6 +110,12 @@ function chunk<T>(items: T[], size: number) {
   );
 }
 
+function newestFirst(rows: Map<string, PullRequest>) {
+  return [...rows.values()].toSorted((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt)
+  );
+}
+
 async function fetchRows(
   client: Client,
   owner: string,
@@ -135,7 +141,7 @@ async function fetchRows(
       }
     }
 
-    onRows?.({ pullRequests: [...rows.values()], totalCount });
+    onRows?.({ pullRequests: newestFirst(rows), totalCount });
 
     const { hasNextPage, endCursor } = response.search.pageInfo;
 
@@ -147,7 +153,7 @@ async function fetchRows(
   await fetchPage(null);
 
   return {
-    pullRequests: [...rows.values()],
+    pullRequests: newestFirst(rows),
     totalCount,
   } satisfies PullRequestList;
 }
