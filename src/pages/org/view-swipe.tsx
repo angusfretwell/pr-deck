@@ -34,6 +34,12 @@ const PAGE = { type: "spring", duration: 0.35, bounce: 0 } as const;
 const SNAP_BACK = { type: "spring", duration: 0.3, bounce: 0 } as const;
 const FADE_IN_FRACTION = 1 / 3;
 
+interface Page {
+  href: string;
+  pane: HTMLElement;
+  direction: number;
+}
+
 interface NeighbourPaneProps {
   paneRef: RefObject<HTMLDivElement | null>;
   opacity: MotionValue<number>;
@@ -51,7 +57,6 @@ function NeighbourPane({
 }: NeighbourPaneProps) {
   return (
     <motion.div
-      inert
       aria-hidden
       className={cn(
         "absolute inset-y-0 w-full will-change-[opacity]",
@@ -59,7 +64,11 @@ function NeighbourPane({
       )}
       style={{ opacity }}
     >
-      <div ref={paneRef} className="absolute inset-x-0 h-0 overflow-clip">
+      <div
+        ref={paneRef}
+        inert
+        className="absolute inset-x-0 h-0 overflow-clip"
+      >
         <div
           className={cn(
             contentClassName,
@@ -92,6 +101,8 @@ export function ViewSwipe({
   const previousPane = useRef<HTMLDivElement>(null);
   const nextPane = useRef<HTMLDivElement>(null);
   const dragged = useRef(false);
+  const caught = useRef(false);
+  const paging = useRef<Page | null>(null);
 
   function panes() {
     return [previousPane.current, nextPane.current];
@@ -125,10 +136,10 @@ export function ViewSwipe({
     scrollBy(0, scrollShift);
   }
 
-  function onDirectionLock(axis: "x" | "y") {
+  function expandPanes() {
     const trackElement = track.current;
 
-    if (axis !== "x" || trackElement === null) {
+    if (trackElement === null) {
       return;
     }
 
@@ -145,6 +156,28 @@ export function ViewSwipe({
         "height",
         `${Math.max(screen.height, innerHeight)}px`
       );
+    }
+  }
+
+  function catchPage() {
+    const page = paging.current;
+
+    caught.current = page !== null;
+
+    if (page === null) {
+      return;
+    }
+
+    paging.current = null;
+    const leftover = x.get() - page.direction * innerWidth;
+    land(page.href, page.pane);
+    x.jump(leftover);
+    expandPanes();
+  }
+
+  function releaseCaughtPage() {
+    if (caught.current && !dragged.current) {
+      animate(x, 0, { ...SNAP_BACK, onComplete: settle });
     }
   }
 
@@ -181,11 +214,17 @@ export function ViewSwipe({
       return;
     }
 
+    const page = { href: target.href, pane, direction };
+    paging.current = page;
+
     animate(x, direction * innerWidth, {
       ...PAGE,
       velocity: velocity.x,
       onComplete: () => {
-        land(target.href, pane);
+        if (paging.current === page) {
+          paging.current = null;
+          land(page.href, page.pane);
+        }
       },
     });
   }
@@ -207,14 +246,21 @@ export function ViewSwipe({
       dragMomentum={false}
       onPointerDownCapture={() => {
         dragged.current = false;
+        catchPage();
       }}
+      onPointerUp={releaseCaughtPage}
+      onPointerCancel={releaseCaughtPage}
       onDragStart={() => {
         dragged.current = true;
       }}
-      onDirectionLock={onDirectionLock}
+      onDirectionLock={(axis) => {
+        if (axis === "x") {
+          expandPanes();
+        }
+      }}
       onDragEnd={onDragEnd}
       onClickCapture={(event) => {
-        if (dragged.current) {
+        if (dragged.current || caught.current) {
           event.stopPropagation();
         }
       }}
