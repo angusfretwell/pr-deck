@@ -1,11 +1,24 @@
 import { usePreferences } from "@/lib/preferences";
 import type { OpenIn } from "@/types";
 
+function t3PullRequestHref(url: string) {
+  const [, owner, repo, , number] = new URL(url).pathname.split("/");
+
+  const search = new URLSearchParams({
+    repository: `${owner}/${repo}`,
+    number,
+    selectedUrl: url,
+  });
+
+  return `https://app.t3.codes/pull-requests?${search}`;
+}
+
 export const OPEN_IN_HREFS: Record<OpenIn, (url: string) => string> = {
   github: (url) => url,
   diffshub: (url) =>
     url.replace("https://github.com/", "https://diffshub.com/"),
   t3code: (url) => `https://app.t3.codes/new?pr=${encodeURIComponent(url)}`,
+  t3pr: t3PullRequestHref,
 };
 
 function hrefFor(openIn: OpenIn, url: string) {

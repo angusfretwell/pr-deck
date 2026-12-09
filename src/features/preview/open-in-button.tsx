@@ -21,7 +21,8 @@ import { DiffsHubIcon, T3CodeIcon } from "./brand-icons";
 const TARGETS: Record<OpenIn, { label: string; Icon: ComponentType }> = {
   github: { label: "GitHub", Icon: MarkGithubIcon },
   diffshub: { label: "DiffsHub", Icon: DiffsHubIcon },
-  t3code: { label: "T3 Code", Icon: T3CodeIcon },
+  t3code: { label: "T3 Code (thread)", Icon: T3CodeIcon },
+  t3pr: { label: "T3 Code (PR)", Icon: T3CodeIcon },
 };
 
 function isOpenIn(value: string): value is OpenIn {

@@ -88,7 +88,7 @@ export type PropertyKey =
 
 export type Group = "repo" | "author" | "none";
 
-export type OpenIn = "github" | "diffshub" | "t3code";
+export type OpenIn = "github" | "diffshub" | "t3code" | "t3pr";
 
 export interface Filter {
   key: PropertyKey;
