@@ -12,7 +12,7 @@ import {
 } from "@/components/responsive-menu";
 import { Button } from "@/components/ui/button";
 import { Group, GroupSeparator } from "@/components/ui/group";
-import { OPEN_IN_HREFS, useOpenInHref } from "@/lib/open-in";
+import { OPEN_IN_HREFS, newTabProps, useOpenInHref } from "@/lib/open-in";
 import { usePreferences } from "@/lib/preferences";
 import type { OpenIn } from "@/types";
 
@@ -47,8 +47,7 @@ export function OpenInButton({
         render={
           <a
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...newTabProps(href)}
             aria-label={`Open in ${label}`}
           />
         }
@@ -74,13 +73,13 @@ export function OpenInButton({
               .filter(isOpenIn)
               .map((target) => {
                 const option = TARGETS[target];
+                const targetHref = OPEN_IN_HREFS[target](url);
 
                 return (
                   <ResponsiveMenuLinkItem
                     key={target}
-                    href={OPEN_IN_HREFS[target](url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={targetHref}
+                    {...newTabProps(targetHref)}
                     onClick={() => {
                       usePreferences.setState({ openIn: target });
                     }}
