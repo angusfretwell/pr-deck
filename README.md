@@ -10,6 +10,8 @@ PR Deck lists the open pull requests across your GitHub account and organisation
 
 PR Deck only reads. It runs entirely in your browser, calls GitHub's GraphQL API directly, and keeps your token in `localStorage`. No server sees the token.
 
+prs.wtf counts visits with [Vercel Web Analytics](https://vercel.com/docs/analytics), which sets no cookies. The only page names it receives are `/setup` and `/dashboard`, never the organisations, views or pull requests in the URL.
+
 ## Sign in
 
 Create a [classic personal access token](https://github.com/settings/tokens/new?scopes=repo,read:org&description=PR%20Deck%20Read%20Access) with the `repo` and `read:org` scopes, and paste it into the setup screen.
