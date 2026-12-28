@@ -1,5 +1,6 @@
 import { CloudOfflineIcon } from "@primer/octicons-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { Analytics } from "@vercel/analytics/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Redirect, Route, Switch, useLocation } from "wouter";
 
@@ -158,6 +159,9 @@ function App() {
   const token = usePreferences((state) => state.token);
   const [authError, setAuthError] = useState<string | null>(null);
   const isDarkMode = useDarkMode();
+  const signedIn = token !== null && token !== "";
+  // WARNING: never report the real URL, it names private organisations and pull requests.
+  const analyticsPage = signedIn ? "/dashboard" : "/setup";
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
@@ -195,7 +199,8 @@ function App() {
 
   return (
     <div className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] md:h-dvh">
-      {token !== null && token !== "" ? (
+      <Analytics route={analyticsPage} path={analyticsPage} />
+      {signedIn ? (
         <Workspace
           onSignOut={() => {
             signOut(null);
